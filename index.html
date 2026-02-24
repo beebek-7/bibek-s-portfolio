@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibek Pandey — CS Engineer & Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #7c6dfa;
+    --accent2: #fa6d7c;
+    --accent3: #6dfabc;
+    --text: #e8e8f0;
+    --text2: #8888a8;
+    --text3: #555570;
+    --glow: rgba(124, 109, 250, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(124,109,250,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(124,109,250,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(109,250,188,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(42,42,58,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,42,58,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--accent3);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 .name-accent { 
+    color: var(--accent);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.8rem 2rem;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: #9589ff; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 1;
+  }
+  .stat {
+    text-align: right;
+    border-right: 2px solid var(--accent);
+    padding-right: 1rem;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* SKILL SEARCH — the key feature */
+  .skill-search-section {
+    padding: 5rem 3rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    color: var(--text2);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s;
+    max-width: 600px;
+  }
+  .search-bar:focus-within { border-color: var(--accent); }
+  .search-icon {
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    width: 100%;
+    caret-color: var(--accent);
+  }
+  .search-bar input::placeholder { color: var(--text3); }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: transparent;
+    cursor: none;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .skill-tag:hover, .skill-tag.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    transform: translateY(-1px);
+  }
+  .skill-tag.cat-db.active { background: #fa6d7c; border-color: #fa6d7c; }
+  .skill-tag.cat-ai.active { background: #6dfabc; border-color: #6dfabc; color: #0a0a0f; }
+  .skill-tag.cat-sec.active { background: #fad96d; border-color: #fad96d; color: #0a0a0f; }
+  .skill-tag.cat-web.active { background: #6db8fa; border-color: #6db8fa; color: #0a0a0f; }
+
+  /* PROJECTS GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .project-card {
+    background: var(--surface);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { background: var(--surface2); }
+  .project-card.hidden { display: none; }
+  .project-card.highlight {
+    background: linear-gradient(135deg, var(--surface2), var(--surface));
+    border-left: 2px solid var(--accent);
+  }
+  .project-card.highlight::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+  .project-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .project-skill-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-db { background: rgba(250,109,124,0.15); color: #fa6d7c; border: 1px solid rgba(250,109,124,0.3); }
+  .badge-ai { background: rgba(109,250,188,0.12); color: #6dfabc; border: 1px solid rgba(109,250,188,0.3); }
+  .badge-sec { background: rgba(250,217,109,0.12); color: #fad96d; border: 1px solid rgba(250,217,109,0.3); }
+  .badge-web { background: rgba(109,184,250,0.12); color: #6db8fa; border: 1px solid rgba(109,184,250,0.3); }
+  .badge-gen { background: rgba(124,109,250,0.12); color: var(--accent); border: 1px solid rgba(124,109,250,0.3); }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  /* HOVER CONTEXT PANEL */
+  .context-panel {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin-top: 1.5rem;
+    display: none;
+    animation: slideDown 0.3s ease;
+  }
+  .context-panel.visible { display: block; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .context-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+  .context-text {
+    color: var(--text2);
+    font-style: italic;
+    line-height: 1.6;
+    font-size: 0.9rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+
+  /* EXPERIENCE */
+  .experience-list { max-width: 700px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    padding-top: 0.2rem;
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .exp-desc {
+    color: var(--text2);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 900px;
+  }
+  .edu-card {
+    background: var(--surface);
+    padding: 1.8rem;
+    position: relative;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
+  }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+  }
+  .edu-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(124,109,250,0.2);
+    color: var(--accent);
+    border: 1px solid rgba(124,109,250,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* CERTS */
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 900px;
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+    flex: 1;
+    min-width: 260px;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    text-align: center;
+  }
+  .cert-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+  }
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS MATRIX */
+  .skills-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+  }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text2);
+    padding: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .skill-item::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .contact-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text2);
+    transition: color 0.2s;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link-label {
+    font-size: 0.65rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    width: 70px;
+  }
+
+  /* RESULT COUNTER */
+  .result-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text3);
+    margin-bottom: 1.5rem;
+  }
+  .result-count span { color: var(--accent); }
+
+  /* INTERVIEW TIP */
+  .interview-tip {
+    background: linear-gradient(135deg, rgba(124,109,250,0.08), rgba(109,250,188,0.05));
+    border: 1px solid rgba(124,109,250,0.2);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    max-width: 700px;
+  }
+  .tip-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .tip-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text2);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ACTIVE FILTER INDICATOR */
+  .active-filter-bar {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.2rem;
+    background: rgba(124,109,250,0.08);
+    border: 1px solid rgba(124,109,250,0.2);
+    margin-bottom: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+  }
+  .active-filter-bar.visible { display: flex; }
+  .filter-clear {
+    margin-left: auto;
+    color: var(--accent2);
+    cursor: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .filter-clear:hover { text-decoration: underline; }
+
+  /* GLITCH EFFECT */
+  @keyframes glitch {
+    0%, 100% { clip-path: inset(0 0 100% 0); }
+    10% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 2px); }
+    20% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+    30% { clip-path: inset(20% 0 70% 0); transform: translate(-1px, 1px); }
+    40% { clip-path: inset(0 0 100% 0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .skill-search-section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">BP<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>
+      Bibekananda<br>
+      <span class="name-accent">Pandey</span>
+    </h1>
+    <p class="hero-sub">Computer Science engineer building intelligent systems — from agentic AI workflows to secure web applications. President's List at UNT. Teacher of 5K+.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="https://www.linkedin.com/in/bpandey7/" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+      <a href="mailto:Bibekpandey2010@gmail.com" class="btn-ghost">Email Me</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4.0</div>
+      <div class="stat-label">GPA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5K+</div>
+      <div class="stat-label">YouTube Students</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILL SEARCH — INTERVIEW FEATURE -->
+<div class="skill-search-section" id="projects">
+  <div class="section-label">Interactive Portfolio</div>
+  <h2 class="section-title">Projects by Skill</h2>
+  <p class="section-sub">Click any skill to see projects where I applied it — perfect for interviews.</p>
+
+  <div class="interview-tip">
+    <div class="tip-icon">💡</div>
+    <div class="tip-text">Interview mode: Click a skill tag (e.g., "Database") to instantly filter projects where I used that technology. Show the interviewer exactly where and how you applied the skill.</div>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-icon">⌕</div>
+    <input type="text" id="searchInput" placeholder="Search projects or skills..." />
+  </div>
+
+  <div class="skill-tags">
+    <button class="skill-tag cat-db" data-filter="database">Database / SQL</button>
+    <button class="skill-tag cat-ai" data-filter="ai">AI / Machine Learning</button>
+    <button class="skill-tag cat-sec" data-filter="security">Security / Auth</button>
+    <button class="skill-tag cat-web" data-filter="web">Web Dev</button>
+    <button class="skill-tag" data-filter="python">Python</button>
+    <button class="skill-tag" data-filter="api">REST API</button>
+    <button class="skill-tag" data-filter="jwt">JWT / OAuth</button>
+    <button class="skill-tag" data-filter="cloud">Cloud</button>
+    <button class="skill-tag" data-filter="mobile">Mobile / Android</button>
+    <button class="skill-tag" data-filter="real-time">Real-time Systems</button>
+  </div>
+
+  <div class="active-filter-bar" id="activeFilterBar">
+    <span>Filtering by: <strong id="activeFilterName"></strong></span>
+    <span class="filter-clear" onclick="clearFilter()">✕ Clear Filter</span>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+
+  <div class="projects-grid" id="projectsGrid">
+
+    <!-- PROJECT 1: SpamShield -->
+    <div class="project-card" data-skills="ai,python,machine-learning,nlp,web,database">
+      <div class="project-num">01 — AI / NLP</div>
+      <div class="project-title">SpamShield</div>
+      <div class="project-desc">An intelligent email spam classifier using machine learning and NLP. Trains on labeled datasets to detect spam with high accuracy using Python-based ML pipelines.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-ai">Machine Learning</span>
+        <span class="project-skill-badge badge-ai">NLP</span>
+        <span class="project-skill-badge badge-gen">Python</span>
+        <span class="project-skill-badge badge-db">Datasets / Data Processing</span>
+      </div>
+      <div class="project-context ai" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🤖 AI/ML Applied Here</div>
+          <div class="context-text">Used supervised classification algorithms (Naive Bayes, TF-IDF vectorization) to train a model on labeled email data. Demonstrates understanding of training/test splits, feature engineering from text, and model evaluation metrics like precision and recall.</div>
+        </div>
+      </div>
+      <a href="https://github.com/beebek-7/spamsheild" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <!-- PROJECT 2: PetAlert -->
+    <div class="project-card" data-skills="web,database,real-time,mobile,api,cloud,ai">
+      <div class="project-num">02 — Full-Stack · Capstone</div>
+      <div class="project-title">PetAlert</div>
+      <div class="project-desc">A public safety & crime alert app for lost pets. Real-time geolocation alerts, image recognition, and community-driven reporting platform. Capstone project at UNT.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-web">Full-Stack Web</span>
+        <span class="project-skill-badge badge-db">Real-time Database</span>
+        <span class="project-skill-badge badge-ai">Image Recognition</span>
+        <span class="project-skill-badge badge-gen">REST API</span>
+        <span class="project-skill-badge badge-gen">Geolocation</span>
+      </div>
+      <div class="project-context database" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🗄️ Database Applied Here</div>
+          <div class="context-text">Built real-time alert system requiring live database reads/writes as users report missing pets. Used Firebase Realtime Database for low-latency updates and geographic queries — directly applying concepts from Database Management Systems coursework.</div>
+        </div>
+      </div>
+      <div class="project-context real-time" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">⚡ Real-time Systems Applied Here</div>
+          <div class="context-text">Core system requirement: push alerts to nearby users instantly when a pet is reported missing. Implemented WebSocket-like updates via Firebase — learned from Citizen Inc. experience with real-time crime reporting systems.</div>
+        </div>
+      </div>
+      <a href="https://github.com/SunriseInc-Capstone/PetAlert" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <!-- PROJECT 3: JWKS Server -->
+    <div class="project-card" data-skills="security,api,jwt,python,web,database">
+      <div class="project-num">03 — Security / Auth</div>
+      <div class="project-title">JWKS Server</div>
+      <div class="project-desc">A JSON Web Key Set (JWKS) server implementing RSA key management, JWT issuance, and key rotation with expiry. Secure RESTful authentication infrastructure.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-sec">JWT / OAuth</span>
+        <span class="project-skill-badge badge-sec">RSA Cryptography</span>
+        <span class="project-skill-badge badge-gen">Python</span>
+        <span class="project-skill-badge badge-gen">REST API</span>
+        <span class="project-skill-badge badge-db">SQLite</span>
+      </div>
+      <div class="project-context security" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🔒 Security Applied Here</div>
+          <div class="context-text">Implemented JWKS spec from scratch: RSA key generation, token expiration logic, kid-based key lookup. Used in Foundations of Cybersecurity coursework. Covers authentication concepts including key rotation, replay attack prevention, and secure token validation.</div>
+        </div>
+      </div>
+      <div class="project-context database" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🗄️ Database Applied Here</div>
+          <div class="context-text">Stored RSA keypairs with expiration timestamps in SQLite. Queries fetch only non-expired keys for JWKS endpoint, demonstrating time-based SQL filtering and secure storage of sensitive cryptographic material.</div>
+        </div>
+      </div>
+      <div class="project-context jwt" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🔑 JWT Applied Here</div>
+          <div class="context-text">Full JWT lifecycle: issued tokens with kid headers, validated against public JWKS endpoint, handled expiry with HTTP 401 responses. Demonstrates deep understanding of the OpenID Connect / OAuth 2.0 authentication flow.</div>
+        </div>
+      </div>
+      <a href="https://github.com/beebek-7/jwks_server_project" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <!-- PROJECT 4: JWS -->
+    <div class="project-card" data-skills="security,jwt,api,python,web">
+      <div class="project-num">04 — Security / Signing</div>
+      <div class="project-title">JWS — JSON Web Signatures</div>
+      <div class="project-desc">Implementation of JSON Web Signature (JWS) for tamper-proof data integrity. Signs payloads with asymmetric keys and verifies authenticity without encryption.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-sec">JWS / Cryptography</span>
+        <span class="project-skill-badge badge-sec">Data Integrity</span>
+        <span class="project-skill-badge badge-gen">Python</span>
+        <span class="project-skill-badge badge-gen">REST API</span>
+      </div>
+      <div class="project-context security" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🔒 Security Applied Here</div>
+          <div class="context-text">JWS provides message integrity — signatures prove data wasn't tampered with in transit. Complements the JWKS server project: together they show a full understanding of token security, from key management to payload signing and verification.</div>
+        </div>
+      </div>
+      <a href="https://github.com/beebek-7/JWS" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <!-- PROJECT 5: Vintage -->
+    <div class="project-card" data-skills="web,database,api,mobile">
+      <div class="project-num">05 — Web / E-commerce</div>
+      <div class="project-title">Vintage</div>
+      <div class="project-desc">A curated vintage marketplace web app — browse, list, and purchase vintage items. Features product listings, user sessions, and a clean responsive interface.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-web">Web Development</span>
+        <span class="project-skill-badge badge-db">Database (CRUD)</span>
+        <span class="project-skill-badge badge-gen">User Auth</span>
+        <span class="project-skill-badge badge-gen">REST API</span>
+      </div>
+      <div class="project-context database" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🗄️ Database Applied Here</div>
+          <div class="context-text">Full CRUD operations for product listings, user profiles, and transactions. Demonstrates relational data modeling: products, categories, users, and orders with foreign key relationships.</div>
+        </div>
+      </div>
+      <div class="project-context web" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">🌐 Web Dev Applied Here</div>
+          <div class="context-text">Responsive multi-page web app with product search, filtering, and dynamic rendering. Demonstrates front-end architecture, routing, and integration with backend APIs.</div>
+        </div>
+      </div>
+      <a href="https://github.com/beebek-7/vintage" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <!-- PROJECT 6: CE2019 Lab -->
+    <div class="project-card" data-skills="hardware,systems,low-level,python">
+      <div class="project-num">06 — Systems / Hardware</div>
+      <div class="project-title">CE2019 Lab 3 — Computer Engineering</div>
+      <div class="project-desc">Low-level computer engineering lab: logic gates, circuit design, and hardware-software interface. Explores how software instructions translate to hardware operations.</div>
+      <div class="project-skills">
+        <span class="project-skill-badge badge-gen">Digital Logic</span>
+        <span class="project-skill-badge badge-gen">Circuit Design</span>
+        <span class="project-skill-badge badge-gen">Computer Architecture</span>
+      </div>
+      <div class="project-context systems" style="display:none">
+        <div class="context-panel visible">
+          <div class="context-label">⚙️ Systems Applied Here</div>
+          <div class="context-text">Demonstrates fundamentals that underpin all software — understanding how CPUs execute instructions, memory addressing, and why data types have specific sizes. Strong foundation for OS-level and performance-critical work.</div>
+        </div>
+      </div>
+      <a href="https://github.com/beebek-7/CE2019_Lab3_37_38" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+  </div><!-- end projects grid -->
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="experience-list reveal">
+    <div class="exp-item">
+      <div class="exp-date">02/21 – 01/22</div>
+      <div>
+        <div class="exp-role">Cloud Engineer</div>
+        <div class="exp-company">CloudFactory · Kathmandu, Nepal</div>
+        <div class="exp-desc">Worked on cloud infrastructure and data pipeline management. Contributed to crime alert and public safety application development. Applied cloud computing, cloud infrastructure, and data analysis skills in a production environment.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">02/20 – 12/20</div>
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <div class="exp-company">Citizen Inc. · Remote</div>
+        <div class="exp-desc">Analyzed incident data using MySQL. Reported crimes, potential dangers, and missing persons through data-driven workflows. Gained hands-on experience with real-time database management under production conditions.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">03/19 – 08/19</div>
+      <div>
+        <div class="exp-role">HydroLab Assistant</div>
+        <div class="exp-company">Kathmandu University · Nepal</div>
+        <div class="exp-desc">Assisted in the Hydro Lab using simulation software to model water flow dynamics and hydrological variations. Applied computational methods to engineering research problems.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Ongoing</div>
+      <div>
+        <div class="exp-role">Content Creator & Programming Instructor</div>
+        <div class="exp-company">YouTube · @codewithbibek8791 · 5K+ Subscribers</div>
+        <div class="exp-desc">Creates tutorials on C++, Data Structures, and Algorithms. Explains complex concepts in beginner-friendly steps. Helps learners prepare for programming courses and technical interviews.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-badge">4.0 GPA</div>
+      <div class="edu-degree">B.S. Computer Science</div>
+      <div class="edu-school">University of North Texas · Denton, TX</div>
+      <div class="edu-year">2024 – 2025 · President's List · Phi Theta Kappa</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.S. Computer Science</div>
+      <div class="edu-school">Minnesota State University · Mankato, MN</div>
+      <div class="edu-year">2021 – 2022</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.E. Computer Engineering</div>
+      <div class="edu-school">Kathmandu University · Nepal</div>
+      <div class="edu-year">2019 – 2021</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">High School</div>
+      <div class="edu-school">National School of Sciences · Nepal</div>
+      <div class="edu-year">Graduated 2018</div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top: 3rem;">
+    <div class="section-label">Certifications</div>
+    <div class="certs-row reveal">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">President's List — UNT</div>
+          <div class="cert-issuer">University of North Texas · Perfect 4.0 GPA</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <div class="cert-name">Introduction to AI</div>
+          <div class="cert-issuer">LinkedIn Learning · Sep 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚡</div>
+        <div>
+          <div class="cert-name">MCP: Hands-On Agentic AI</div>
+          <div class="cert-issuer">LinkedIn Learning · Nov 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-name">Foundations: Data, Data, Everywhere</div>
+          <div class="cert-issuer">Google · Feb 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS MATRIX -->
+<section id="skills">
+  <div class="section-label">Technical Stack</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-matrix reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item">Python</div>
+      <div class="skill-item">C++</div>
+      <div class="skill-item">JavaScript</div>
+      <div class="skill-item">SQL</div>
+      <div class="skill-item">HTML / CSS</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI / ML</div>
+      <div class="skill-item">Machine Learning</div>
+      <div class="skill-item">NLP / Text Classification</div>
+      <div class="skill-item">AI Literacy</div>
+      <div class="skill-item">Agentic AI / MCP</div>
+      <div class="skill-item">Anthropic Claude API</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Security</div>
+      <div class="skill-item">JWT / JWKS</div>
+      <div class="skill-item">RSA Cryptography</div>
+      <div class="skill-item">OAuth 2.0</div>
+      <div class="skill-item">Cybersecurity Fundamentals</div>
+      <div class="skill-item">Data Integrity / JWS</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases</div>
+      <div class="skill-item">MySQL</div>
+      <div class="skill-item">SQLite</div>
+      <div class="skill-item">Firebase (Real-time)</div>
+      <div class="skill-item">Database Management</div>
+      <div class="skill-item">Data Analysis</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud / Infra</div>
+      <div class="skill-item">Cloud Computing</div>
+      <div class="skill-item">Cloud Infrastructure</div>
+      <div class="skill-item">REST APIs</div>
+      <div class="skill-item">Real-time Systems</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CS Fundamentals</div>
+      <div class="skill-item">Data Structures & Algorithms</div>
+      <div class="skill-item">Operating Systems</div>
+      <div class="skill-item">Computer Networks</div>
+      <div class="skill-item">Software Engineering</div>
+      <div class="skill-item">Mobile Dev</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-inner reveal">
+    <div class="contact-links">
+      <a href="mailto:Bibekpandey2010@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        Bibekpandey2010@gmail.com
+      </a>
+      <a href="tel:5077793212" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        (507) 779-3212
+      </a>
+      <a href="https://www.linkedin.com/in/bpandey7/" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        linkedin.com/in/bpandey7
+      </a>
+      <a href="https://github.com/beebek-7" target="_blank" class="contact-link">
+        <span class="contact-link-label">GitHub</span>
+        github.com/beebek-7
+      </a>
+      <a href="https://www.youtube.com/@codewithbibek8791" target="_blank" class="contact-link">
+        <span class="contact-link-label">YouTube</span>
+        @codewithbibek8791 · 5K+ Students
+      </a>
+    </div>
+    <div>
+      <p style="font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--text3); max-width:320px; line-height:1.8; letter-spacing:0.03em;">
+        Based in Denton, TX.<br>
+        Open to full-time roles in Software Engineering, AI/ML, Security, and Cloud Engineering.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copy">© 2026 Bibekananda Pandey · Denton, TX</div>
+  <div class="copy">Built to impress ⚡</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .skill-tag, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursor.style.background = '#fa6d7c';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursor.style.background = 'var(--accent)';
+    });
+  });
+
+  // SKILL FILTER SYSTEM
+  let activeFilter = null;
+
+  const filterMap = {
+    'database': ['database'],
+    'ai': ['ai'],
+    'security': ['security'],
+    'web': ['web'],
+    'python': ['python'],
+    'api': ['api'],
+    'jwt': ['jwt'],
+    'cloud': ['cloud'],
+    'mobile': ['mobile'],
+    'real-time': ['real-time']
+  };
+
+  const filterLabels = {
+    'database': 'Database / SQL',
+    'ai': 'AI / Machine Learning',
+    'security': 'Security / Auth',
+    'web': 'Web Development',
+    'python': 'Python',
+    'api': 'REST API',
+    'jwt': 'JWT / OAuth',
+    'cloud': 'Cloud',
+    'mobile': 'Mobile / Android',
+    'real-time': 'Real-time Systems'
+  };
+
+  document.querySelectorAll('.skill-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const filter = tag.dataset.filter;
+      if (activeFilter === filter) {
+        clearFilter();
+        return;
+      }
+      activeFilter = filter;
+      applyFilter();
+      document.querySelectorAll('.skill-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+      document.getElementById('activeFilterName').textContent = filterLabels[filter] || filter;
+      document.getElementById('activeFilterBar').classList.add('visible');
+    });
+  });
+
+  function applyFilter() {
+    const cards = document.querySelectorAll('.project-card');
+    let shown = 0;
+    cards.forEach(card => {
+      const skills = card.dataset.skills || '';
+      const matches = !activeFilter || skills.split(',').some(s => s.trim() === activeFilter || s.includes(activeFilter));
+      card.classList.toggle('hidden', !matches);
+      if (matches) {
+        shown++;
+        card.classList.add('highlight');
+        // Show relevant context
+        card.querySelectorAll('[class*="project-context"]').forEach(ctx => {
+          ctx.style.display = ctx.classList.contains(activeFilter) ? 'block' : 'none';
+        });
+      } else {
+        card.classList.remove('highlight');
+        card.querySelectorAll('[class*="project-context"]').forEach(ctx => ctx.style.display = 'none');
+      }
+    });
+    const count = document.getElementById('resultCount');
+    count.innerHTML = `Showing <span>${shown}</span> of ${cards.length} projects matching "<span>${filterLabels[activeFilter] || activeFilter}</span>"`;
+  }
+
+  function clearFilter() {
+    activeFilter = null;
+    document.querySelectorAll('.skill-tag').forEach(t => t.classList.remove('active'));
+    document.getElementById('activeFilterBar').classList.remove('visible');
+    document.getElementById('resultCount').innerHTML = '';
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.classList.remove('hidden', 'highlight');
+      card.querySelectorAll('[class*="project-context"]').forEach(ctx => ctx.style.display = 'none');
+    });
+    document.getElementById('searchInput').value = '';
+  }
+
+  // TEXT SEARCH
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    if (!q) {
+      if (activeFilter) applyFilter();
+      else clearFilter();
+      return;
+    }
+    activeFilter = null;
+    document.querySelectorAll('.skill-tag').forEach(t => t.classList.remove('active'));
+    document.getElementById('activeFilterBar').classList.remove('visible');
+    let shown = 0;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const text = (card.textContent || '').toLowerCase();
+      const matches = text.includes(q);
+      card.classList.toggle('hidden', !matches);
+      card.classList.toggle('highlight', matches);
+      if (matches) shown++;
+      card.querySelectorAll('[class*="project-context"]').forEach(ctx => ctx.style.display = 'none');
+    });
+    const count = document.getElementById('resultCount');
+    count.innerHTML = shown ? `Showing <span>${shown}</span> projects matching "<span>${q}</span>"` : `No results for "<span>${q}</span>"`;
+  });
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
